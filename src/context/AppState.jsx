@@ -354,16 +354,20 @@ const AppState = ({ children }) => {
       return null;
     }
   };
-  const uploadResource = async (formData) => {
+const uploadResource = async (formData) => {
   try {
-    const url = "https://college-comm-api.onrender.com/api/resources";
+    const url = "https://college-comm-api.onrender.com/api/resources/upload";
     const token = appState.token || localStorage.getItem("token") || "";
+    console.log("uploadResource: POST", url, "token present?", !!token);
+
     const res = await axios.post(url, formData, {
       headers: {
-        "Content-Type": "multipart/form-data",
         ...(token ? { Auth: token } : {}),
+        
       },
     });
+
+    console.log("uploadResource response:", res.status, res.data);
     if (res.status >= 200 && res.status < 300) {
       fetchResources();
       return true;
@@ -378,6 +382,7 @@ const AppState = ({ children }) => {
     return false;
   }
 };
+
 
 const deleteResource = async (resourceId) => {
   if (!appState.token) return alert("Login first");
