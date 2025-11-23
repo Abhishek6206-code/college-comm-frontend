@@ -78,7 +78,7 @@ const Clubs = () => {
 
     try {
       const res = await fetch(
-        "https://college-comm-api.onrender.com/api/clubs",
+        "https://college-community-api.onrender.com/api/clubs",
         {
           method: "POST",
           headers: { Auth: appState.token },

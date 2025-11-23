@@ -3,7 +3,7 @@ import axios from "axios";
 import AppContext from "./AppContext";
 import io from "socket.io-client";
 
-const socket = io("https://college-comm-api.onrender.com");
+const socket = io("https://college-community-api.onrender.com");
 
 const AppState = ({ children }) => {
   const [appState, setAppState] = useState({
@@ -45,7 +45,7 @@ const AppState = ({ children }) => {
   const login = async (email, password) => {
     try {
       const res = await axios.post(
-        "https://college-comm-api.onrender.com/api/auth/login",
+        "https://college-community-api.onrender.com/api/auth/login",
         {
           email,
           password,
@@ -75,7 +75,7 @@ const AppState = ({ children }) => {
   const signup = async (form) => {
     try {
       const res = await axios.post(
-        "https://college-comm-api.onrender.com/api/auth/signup",
+        "https://college-community-api.onrender.com/api/auth/signup",
         form
       );
       if (res.data.token) {
@@ -103,7 +103,7 @@ const AppState = ({ children }) => {
     if (!token) return;
     try {
       const res = await axios.get(
-        "https://college-comm-api.onrender.com/api/auth/profile",
+        "https://college-community-api.onrender.com/api/auth/profile",
         {
           headers: { Auth: token },
         }
@@ -131,7 +131,7 @@ const AppState = ({ children }) => {
   const fetchClubs = async () => {
     try {
       const res = await axios.get(
-        "https://college-comm-api.onrender.com/api/clubs"
+        "https://college-community-api.onrender.com/api/clubs"
       );
       setAppState((prev) => ({ ...prev, clubs: res.data || [] }));
     } catch (err) {
@@ -143,7 +143,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/clubs/${clubId}/request`,
+        `https://college-community-api.onrender.com/api/clubs/${clubId}/request`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -158,7 +158,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/clubs/${clubId}/accept/${userId}`,
+        `https://college-community-api.onrender.com/api/clubs/${clubId}/accept/${userId}`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -174,7 +174,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/clubs/${clubId}/leave`,
+        `https://college-community-api.onrender.com/api/clubs/${clubId}/leave`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -190,7 +190,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.delete(
-        `https://college-comm-api.onrender.com/api/clubs/${clubId}`,
+        `https://college-community-api.onrender.com/api/clubs/${clubId}`,
         { headers: { Auth: appState.token } }
       );
       alert(res.data.message);
@@ -204,7 +204,7 @@ const AppState = ({ children }) => {
   const fetchEvents = async () => {
     try {
       const res = await axios.get(
-        "https://college-comm-api.onrender.com/api/events"
+        "https://college-community-api.onrender.com/api/events"
       );
       setAppState((prev) => ({ ...prev, events: res.data || [] }));
     } catch (err) {
@@ -215,7 +215,7 @@ const AppState = ({ children }) => {
   const fetchResources = async (filters = {}) => {
     try {
       const res = await axios.get(
-        "https://college-comm-api.onrender.com/api/resources",
+        "https://college-community-api.onrender.com/api/resources",
         {
           params: filters,
         }
@@ -229,7 +229,7 @@ const AppState = ({ children }) => {
   const fetchGroups = async () => {
     try {
       const res = await axios.get(
-        "https://college-comm-api.onrender.com/api/groups"
+        "https://college-community-api.onrender.com/api/groups"
       );
       setAppState((prev) => ({ ...prev, groups: res.data || [] }));
     } catch (err) {
@@ -241,7 +241,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        "https://college-comm-api.onrender.com/api/groups",
+        "https://college-community-api.onrender.com/api/groups",
         groupData,
         {
           headers: { Auth: appState.token },
@@ -265,7 +265,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/join`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/join`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -281,7 +281,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/leave`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/leave`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -297,7 +297,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.post(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/accept/${userId}`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/accept/${userId}`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -312,7 +312,7 @@ const AppState = ({ children }) => {
     if (!appState.token) return alert("Login first");
     try {
       const res = await axios.delete(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/remove/${userId}`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/remove/${userId}`,
         { headers: { Auth: appState.token } }
       );
       alert(res.data.message);
@@ -325,7 +325,7 @@ const AppState = ({ children }) => {
   const fetchMessages = async (groupId) => {
     try {
       const res = await axios.get(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/messages`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/messages`,
         {
           headers: { Auth: appState.token },
         }
@@ -356,7 +356,7 @@ const AppState = ({ children }) => {
   };
 const uploadResource = async (formData) => {
   try {
-    const url = "https://college-comm-api.onrender.com/api/resources/upload";
+    const url = "https://college-community-api.onrender.com/api/resources/upload";
     const token = appState.token || localStorage.getItem("token") || "";
     console.log("uploadResource: POST", url, "token present?", !!token);
 
@@ -388,7 +388,7 @@ const deleteResource = async (resourceId) => {
   if (!appState.token) return alert("Login first");
 
   try {
-    const url = `https://college-comm-api.onrender.com/api/resources/${resourceId}`;
+    const url = `https://college-community-api.onrender.com/api/resources/${resourceId}`;
 
     const res = await axios.delete(url, {
       headers: { Auth: appState.token }

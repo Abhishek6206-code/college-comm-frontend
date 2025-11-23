@@ -4,7 +4,7 @@ import AppContext from "../context/AppContext";
 import io from "socket.io-client";
 import axios from "axios";
 
-const socket = io("https://college-comm-api.onrender.com");
+const socket = io("https://college-community-api.onrender.com");
 
 const Groups = () => {
   const {
@@ -72,7 +72,7 @@ const Groups = () => {
   const handleLeaveGroup = async (groupId) => {
     try {
       await axios.post(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/leave`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/leave`,
         {},
         { headers: { Auth: appState.token } }
       );
@@ -89,7 +89,7 @@ const Groups = () => {
   const handleAcceptRequest = async (groupId, userId) => {
     try {
       await axios.post(
-        `https://college-comm-api.onrender.com/api/groups/${groupId}/accept/${userId}`,
+        `https://college-community-api.onrender.com/api/groups/${groupId}/accept/${userId}`,
         {},
         { headers: { Auth: appState.token } }
       );
