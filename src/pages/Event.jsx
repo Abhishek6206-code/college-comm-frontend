@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import AppContext from "../context/AppContext";
 
 const Event = () => {
-  const { appState, fetchEvents, addEvent, fetchClubs } = useContext(AppContext);
+  const { appState, fetchEvents, addEvent, fetchClubs, deleteEvent } = useContext(AppContext);
   const [search, setSearch] = useState("");
   const [newEvent, setNewEvent] = useState({
     title: "",
@@ -36,6 +36,13 @@ const Event = () => {
       const modal = bootstrap.Modal.getInstance(document.getElementById("addEventModal"));
       modal.hide();
     }
+  };
+
+  const handleDeleteEvent = async (eventId) => {
+    const ok = window.confirm("Are you sure you want to delete this event?");
+    if (!ok) return;
+    const success = await deleteEvent(eventId);
+    if (success) fetchEvents();
   };
 
   const filteredEvents = appState.events.filter((event) =>
@@ -102,6 +109,17 @@ const Event = () => {
                     </p>
                     <p className="mb-2"><strong>📍 {event.place}</strong></p>
                     <p className="mb-2">📞 {event.contactInfo}</p>
+
+                    {appState.user && event.createdBy === appState.user._id && (
+                      <div className="mt-3">
+                        <button
+                          className="btn btn-sm btn-danger"
+                          onClick={() => handleDeleteEvent(event._id)}
+                        >
+                          Delete Event
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

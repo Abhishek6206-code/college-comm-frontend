@@ -407,6 +407,133 @@ const deleteResource = async (resourceId) => {
     return false;
   }
 };
+ const addEvent = async (eventData) => {
+    if (!appState.token) return alert("Login first");
+
+    try {
+      const url = "https://college-community-api.onrender.com/api/events";
+      const formData = new FormData();
+      formData.append("title", eventData.title || "");
+      formData.append("description", eventData.description || "");
+      formData.append("date", eventData.date || "");
+      formData.append("clubId", eventData.clubId || "");
+      formData.append("place", eventData.place || "");
+      formData.append("contactInfo", eventData.contactInfo || "");
+      if (eventData.image) formData.append("image", eventData.image);
+
+      console.log("addEvent: POST", url, "token present?", !!appState.token);
+      const res = await axios.post(url, formData, {
+        headers: {
+          ...(appState.token ? { Auth: appState.token } : {}),
+          // Do NOT set Content-Type here; let axios/multipart set boundary
+        },
+      });
+
+      console.log("addEvent response:", res.status, res.data);
+      if (res.status >= 200 && res.status < 300) {
+        await fetchEvents();
+        return true;
+      }
+      alert(res.data?.message || "Failed to add event");
+      return false;
+    } catch (err) {
+      console.error("addEvent error:", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data,
+      });
+      alert(err.response?.data?.message || "Error adding event");
+      return false;
+    }
+  };
+
+  const getEventById = async (eventId) => {
+    try {
+      const url = `https://college-community-api.onrender.com/api/events/${eventId}`;
+      console.log("getEventById: GET", url);
+      const res = await axios.get(url);
+      console.log("getEventById response:", res.status, res.data);
+      if (res.status >= 200 && res.status < 300) {
+        return res.data;
+      }
+      return null;
+    } catch (err) {
+      console.error("getEventById error:", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data,
+      });
+      return null;
+    }
+  };
+
+  const updateEvent = async (eventId, eventData) => {
+    if (!appState.token) return alert("Login first");
+
+    try {
+      const url = `https://college-community-api.onrender.com/api/events/${eventId}`;
+      const formData = new FormData();
+      if (eventData.title !== undefined) formData.append("title", eventData.title);
+      if (eventData.description !== undefined) formData.append("description", eventData.description);
+      if (eventData.date !== undefined) formData.append("date", eventData.date);
+      if (eventData.place !== undefined) formData.append("place", eventData.place);
+      if (eventData.contactInfo !== undefined) formData.append("contactInfo", eventData.contactInfo);
+      if (eventData.image) formData.append("image", eventData.image);
+
+      console.log("updateEvent: PUT", url, "token present?", !!appState.token);
+      const res = await axios.put(url, formData, {
+        headers: {
+          ...(appState.token ? { Auth: appState.token } : {}),
+          // don't set Content-Type
+        },
+      });
+
+      console.log("updateEvent response:", res.status, res.data);
+      if (res.status >= 200 && res.status < 300) {
+        await fetchEvents();
+        return true;
+      }
+      alert(res.data?.message || "Failed to update event");
+      return false;
+    } catch (err) {
+      console.error("updateEvent error:", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data,
+      });
+      alert(err.response?.data?.message || "Error updating event");
+      return false;
+    }
+  };
+
+  const deleteEvent = async (eventId) => {
+    if (!appState.token) return alert("Login first");
+
+    try {
+      const url = `https://college-community-api.onrender.com/api/events/${eventId}`;
+      console.log("deleteEvent: DELETE", url, "token present?", !!appState.token);
+      const res = await axios.delete(url, {
+        headers: { ...(appState.token ? { Auth: appState.token } : {}) },
+      });
+
+      console.log("deleteEvent response:", res.status, res.data);
+      if (res.status >= 200 && res.status < 300) {
+        await fetchEvents();
+        return true;
+      }
+      alert(res.data?.message || "Failed to delete event");
+      return false;
+    } catch (err) {
+      console.error("deleteEvent error:", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data,
+      });
+      alert(err.response?.data?.message || "Error deleting event");
+      return false;
+    }
+  };
+
 
 
 
@@ -434,7 +561,11 @@ const deleteResource = async (resourceId) => {
         fetchMessages,
         sendMessage,
         uploadResource,
-        deleteResource
+        deleteResource,
+        addEvent,
+        getEventById,
+        updateEvent,
+        deleteEvent
       }}
     >
       {children}
