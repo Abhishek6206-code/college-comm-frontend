@@ -354,6 +354,56 @@ const AppState = ({ children }) => {
       return null;
     }
   };
+  const uploadResource = async (formData) => {
+  try {
+    const url = "https://college-comm-api.onrender.com/api/resources";
+    const token = appState.token || localStorage.getItem("token") || "";
+    const res = await axios.post(url, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+        ...(token ? { Auth: token } : {}),
+      },
+    });
+    if (res.status >= 200 && res.status < 300) {
+      fetchResources();
+      return true;
+    }
+    return false;
+  } catch (err) {
+    console.error("uploadResource error:", {
+      message: err.message,
+      status: err.response?.status,
+      data: err.response?.data,
+    });
+    return false;
+  }
+};
+
+const deleteResource = async (resourceId) => {
+  if (!appState.token) return alert("Login first");
+
+  try {
+    const url = `https://college-comm-api.onrender.com/api/resources/${resourceId}`;
+
+    const res = await axios.delete(url, {
+      headers: { Auth: appState.token }
+    });
+
+    if (res.data?.message === "resource deleted successfully") {
+      fetchResources();
+      return true;
+    } else {
+      alert(res.data?.message || "Failed to delete resource");
+      return false;
+    }
+  } catch (err) {
+    console.error("deleteResource error:", err);
+    alert(err.response?.data?.message || "Error deleting resource");
+    return false;
+  }
+};
+
+
 
   return (
     <AppContext.Provider
@@ -378,6 +428,8 @@ const AppState = ({ children }) => {
         removeMember,
         fetchMessages,
         sendMessage,
+        uploadResource,
+        deleteResource
       }}
     >
       {children}
